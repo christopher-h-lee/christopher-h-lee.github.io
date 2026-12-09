@@ -696,6 +696,7 @@ footer {
   text-decoration: none;
 }
 .contact-links a { font-size: 1.08rem; font-weight: 640; line-height: 1.2; }
+.contact-links svg { flex: none; }
 .contact-email { background: var(--cream); color: var(--blue); border-color: var(--cream); }
 .contact-linkedin:hover { background: #fff2d519; }
 :is(.contact-email, .contact-linkedin, .about-profile-link):hover { text-decoration: underline; }
