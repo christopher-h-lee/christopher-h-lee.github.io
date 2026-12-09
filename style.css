@@ -117,6 +117,7 @@ footer::before,
 .mast {
   position: relative;
   z-index: 1;
+  background: var(--paper);
 }
 .mast-identity {
   position: relative;
@@ -183,26 +184,23 @@ footer::before,
 }
 .mast nav > a:hover, .engagement-menu summary:hover,
 .mast nav > a[aria-current="page"], .engagement-menu[open] summary { color: var(--blue); }
-.mast nav > a[aria-current="page"]:not(.mast-home), .engagement-menu[open] summary {
+.engagement-menu[open] summary {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .38em;
 }
-.mast nav > .mast-home {
-  position: relative;
-  isolation: isolate;
-  margin-inline-end: auto;
-  gap: 7px;
-  padding-inline: 7px 10px;
-}
-.mast-home::before {
+.mast nav > a[aria-current="page"] { position: relative; }
+.mast nav > a[aria-current="page"]::after {
   content: "";
   position: absolute;
-  inset: 6px 0;
-  z-index: -1;
-  border-radius: 6px;
+  inset: auto 0 4px;
+  border-bottom: 2px solid currentColor;
+  pointer-events: none;
 }
-.mast-home[aria-current="page"]::before, .mast-home:hover::before { background: #173fbf12; }
+.mast nav > .mast-home {
+  margin-inline-end: auto;
+  gap: 8px;
+}
 .mast-monogram {
   display: block;
   width: 29px;
@@ -649,9 +647,15 @@ footer {
   .mast nav { justify-content: space-between; gap: 0 2px; }
   .mast nav, .mast nav > a, .engagement-menu summary { min-height: 48px; }
   .mast nav > a, .engagement-menu summary { font-size: .975rem; }
-  .mast nav > .mast-home { margin-inline-end: 0; flex-direction: column; gap: 2px; padding-inline: 4px; line-height: 1.1; }
-  .mast-home::before { inset-block: 1px; }
-  .mast-monogram { width: 26px; height: 26px; }
+  .mast nav > a[aria-current="page"]::after { bottom: 2px; }
+  .mast nav > .mast-home {
+    margin-inline-end: 0;
+    flex-direction: column;
+    gap: 1px;
+    padding-block: 2px 4px;
+    line-height: 1.1;
+  }
+  .mast-monogram { width: 24px; height: 24px; }
   .engagement-menu-links { inset-inline: 50% auto; transform: translateX(-50%); }
   .work-gallery-controls { width: 100%; }
   .work-gallery-choices { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.25fr) minmax(0, .55fr); }
