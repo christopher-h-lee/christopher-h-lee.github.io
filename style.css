@@ -75,7 +75,7 @@ a:hover { text-decoration-thickness: .13em; }
 @keyframes contour-roll {
   to { --contour-shift: var(--contour-interval); }
 }
-.mast-identity::before,
+.mast::before,
 .expertise::before,
 .practice::before,
 footer::before,
@@ -90,18 +90,18 @@ footer::before,
   );
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .mast-identity::before,
+  .mast::before,
   .expertise::before,
   .practice::before,
   .intro::after {
     animation: contour-roll 10s linear infinite;
   }
 }
-:where(.mast-identity, .affiliations, .expertise, footer) {
+:where(.mast, .affiliations, .expertise, footer) {
   color: var(--cream);
   background: var(--blue-corner-light), var(--blue);
 }
-:where(.mast-identity, .expertise, footer)::before {
+:where(.mast, .expertise, footer)::before {
   --contour-line: 15px;
   --contour-interval: 25px;
   --contour-color: #c4d5ff66;
@@ -116,18 +116,14 @@ footer::before,
 }
 .mast {
   position: relative;
-  z-index: 1;
-  background: var(--paper);
-}
-.mast-identity {
-  position: relative;
   isolation: isolate;
+  z-index: 1;
   --texture-inset: 0 0 0 53%;
   --texture-origin: 101% -18%;
   --texture-opacity: .43;
 }
 @media print {
-  :where(.mast-identity, .expertise, footer)::before { display: none; }
+  :where(.mast, .expertise, footer)::before { display: none; }
 }
 .mast-title {
   padding-block: clamp(19px, 1.72vw, 24px) clamp(19px, 1.85vw, 26px);
@@ -170,8 +166,9 @@ footer::before,
   z-index: 1;
   gap: 0 clamp(15px, 2.65vw, 38px);
   min-height: 54px;
+  border-bottom: 1px solid #fff2d558;
 }
-.mast-identity :focus-visible { outline-color: var(--cream); }
+.mast :focus-visible { outline-color: var(--cream); }
 .label { text-transform: uppercase; letter-spacing: .115em; font-size: .72rem; line-height: 1.5; font-weight: 680; }
 .mast nav > a, .engagement-menu summary {
   display: inline-flex;
@@ -182,9 +179,8 @@ footer::before,
   font: 580 1.075rem/1.15 var(--serif);
   text-decoration: none;
 }
-.mast nav > a:hover, .engagement-menu summary:hover,
-.mast nav > a[aria-current="page"], .engagement-menu[open] summary { color: var(--blue); }
-.engagement-menu[open] summary {
+.mast nav > a:not([aria-current="page"]):hover,
+.engagement-menu summary:hover, .engagement-menu[open] summary {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .38em;
@@ -194,6 +190,8 @@ footer::before,
   content: "";
   position: absolute;
   inset: auto 0 4px;
+  width: 2.25rem;
+  margin-inline: auto;
   border-bottom: 2px solid currentColor;
   pointer-events: none;
 }
@@ -207,6 +205,8 @@ footer::before,
   height: 29px;
   object-fit: contain;
   border-radius: 4px;
+  outline: 1px solid #fff2d570;
+  outline-offset: 1px;
 }
 .engagement-menu { position: relative; }
 .engagement-menu summary {
@@ -635,7 +635,7 @@ footer {
   .stories { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .mast-identity { --texture-inset: 0 0 0 57%; --texture-opacity: .38; }
+  .mast { --texture-inset: 0 0 0 57%; --texture-opacity: .38; }
   .mast nav { justify-content: space-between; gap: 0 2px; }
   .mast nav, .mast nav > a, .engagement-menu summary { min-height: 48px; }
   .mast nav > a, .engagement-menu summary { font-size: .975rem; }
