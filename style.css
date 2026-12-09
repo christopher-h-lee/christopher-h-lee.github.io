@@ -617,6 +617,12 @@ footer {
   flex-wrap: wrap;
   gap: 8px clamp(14px, 1.7vw, 22px);
 }
+.footer-disclaimer {
+  max-width: none;
+  padding-bottom: 12px;
+  font-size: .9rem;
+  line-height: 1.45;
+}
 .footer-bar {
   display: flex;
   flex-wrap: wrap;
