@@ -215,15 +215,8 @@ footer::before,
   cursor: pointer;
 }
 .engagement-menu summary::-webkit-details-marker { display: none; }
-.engagement-menu summary::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border: solid currentColor;
-  border-width: 0 1px 1px 0;
-  transform: translateY(-2px) rotate(45deg);
-}
-.engagement-menu[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.engagement-menu[open] summary .link-icon { transform: rotate(180deg); }
+.link-icon { flex: none; }
 .engagement-menu-links {
   position: absolute;
   inset-inline-end: 0;
@@ -412,7 +405,6 @@ footer::before,
 }
 .work-gallery-arrows button:hover { background: #ffffff22; }
 .work-gallery-arrows button:focus-visible { outline: 2px solid var(--cream); outline-offset: -3px; }
-.work-gallery-arrows svg { width: 17px; height: 17px; }
 @media (max-width: 780px) {
   .work-slides.is-enhanced > .practice { padding-bottom: 68px; }
 }
