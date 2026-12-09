@@ -259,40 +259,30 @@ footer::before,
   display: grid;
   position: relative;
   isolation: isolate;
-  padding: clamp(18px, 2.1vw, 30px) clamp(14px, 1.7vw, 24px)
-    clamp(12px, 1.3vw, 18px) clamp(10px, 1vw, 14px);
+  padding: clamp(20px, 2.4vw, 34px) clamp(17px, 2.15vw, 31px)
+    clamp(13px, 1.4vw, 20px) 0;
   background: repeating-linear-gradient(135deg, #294cc5 0 8px, #7893e3 8px 9px, #294cc5 9px 16px)
-    right bottom / 36% 26% no-repeat;
+    right bottom / 39% 28% no-repeat;
 }
-.intro::before, .intro::after {
+.intro::after {
   content: "";
   position: absolute;
   z-index: -1;
   pointer-events: none;
-}
-.intro::before {
-  inset: 12% 57% 45% 0;
-  background:
-    linear-gradient(#173fbf25 1px, transparent 1px),
-    linear-gradient(90deg, #173fbf25 1px, transparent 1px),
-    #dce5f7;
-  background-size: 16px 16px;
-}
-.intro::after {
   --texture-origin: 85% 0;
   --contour-line: 12px;
   --contour-interval: 22px;
-  --contour-color: #5475d955;
-  inset: 0 0 15% 45%;
+  --contour-color: #3156c477;
+  inset: 0 0 15% 40%;
   border-radius: 55% 58% 0 0 / 56% 60% 0 0;
-  background: var(--contour-lines), linear-gradient(135deg, #dce5f7, #b8c9ec);
+  background: var(--contour-lines), linear-gradient(135deg, #cbd8f3, #91aae8);
 }
 .intro-copy {
   display: grid;
   align-content: center;
   padding: clamp(20px, 2.7vw, 39px);
-  border-inline-start: 2px solid var(--blue);
   background: #fffaf1;
+  box-shadow: 0 14px 28px -16px #192b6080, 0 3px 9px #14255326;
   color: var(--ink);
 }
 .hero h2 {
@@ -692,7 +682,8 @@ footer {
   .hero-grid { display: block; }
   .hero-photo { max-width: 36rem; margin-top: 16px; }
   .intro, .intro-copy { padding: 0; background: white; color: #111; }
-  .intro::before, .intro::after { display: none; }
+  .intro-copy { box-shadow: none; }
+  .intro::after { display: none; }
   .practice { margin: 20px 0 0; padding: 0; }
   .collage::before, .collage::after { display: none; }
   .collage, .affiliations { background: white; color: #111; }
