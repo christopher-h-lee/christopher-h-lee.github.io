@@ -861,7 +861,12 @@ footer {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 clamp(18px, 4vw, 54px);
 }
+.about-education .rows > div { container-type: inline-size; }
+.about-education dt { font-size: clamp(1rem, 5.7cqi, 1.36rem); }
 .about-certifications .rows { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1020px) {
+  .about-education .rows { grid-template-columns: 1fr; }
+}
 .credential-date {
   display: block;
   margin-top: 4px;
@@ -878,7 +883,7 @@ footer {
   }
 }
 @media (max-width: 640px) {
-  .about-education .rows, .about-certifications .rows { grid-template-columns: 1fr; }
+  .about-certifications .rows { grid-template-columns: 1fr; }
 }
 .experience-status {
   grid-area: status;
