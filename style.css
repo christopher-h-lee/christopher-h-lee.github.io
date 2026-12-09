@@ -238,11 +238,11 @@ footer::before,
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 50%);
-  gap: clamp(16px, 2vw, 26px);
   padding-top: clamp(16px, 2.1vw, 30px);
 }
 .hero-photo {
   position: relative;
+  z-index: 1;
   width: 100%;
   aspect-ratio: 3 / 2;
   align-self: stretch;
@@ -259,10 +259,10 @@ footer::before,
   display: grid;
   position: relative;
   isolation: isolate;
-  padding: clamp(20px, 2.4vw, 34px) clamp(17px, 2.15vw, 31px)
-    clamp(13px, 1.4vw, 20px) 0;
+  padding: clamp(24px, 2.9vw, 42px) clamp(17px, 1.65vw, 24px)
+    clamp(18px, 1.8vw, 26px) 0;
   background: repeating-linear-gradient(135deg, #294cc5 0 8px, #7893e3 8px 9px, #294cc5 9px 16px)
-    right bottom / 39% 28% no-repeat;
+    right bottom / 54% 30% no-repeat;
 }
 .intro::after {
   content: "";
@@ -273,7 +273,7 @@ footer::before,
   --contour-line: 12px;
   --contour-interval: 22px;
   --contour-color: #3156c477;
-  inset: 0 0 15% 40%;
+  inset: 0 -12px 9% 22%;
   border-radius: 55% 58% 0 0 / 56% 60% 0 0;
   background: var(--contour-lines), linear-gradient(135deg, #cbd8f3, #91aae8);
 }
@@ -291,6 +291,7 @@ footer::before,
   letter-spacing: -.045em;
   text-wrap: initial;
 }
+.hero h2 span { white-space: nowrap; }
 .intro p {
   max-width: 43ch;
   margin-top: clamp(12px, 1.6vw, 23px);
@@ -670,7 +671,8 @@ footer {
   .work-gallery-choices { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.25fr) minmax(0, .55fr); }
   .switch-tabs button { font-size: .9375rem; overflow-wrap: anywhere; }
   .work-gallery-controls button { padding-inline: 4px; }
-  .hero-grid { grid-template-columns: 1fr; gap: 6px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .intro::after { inset-inline-end: 0; }
   .intro-copy { padding-inline: 17px; }
   .hero-actions { gap: 6px 16px; }
   .collage::before, .collage::after { opacity: .36; }
@@ -814,7 +816,6 @@ footer {
   }
 }
 @media (max-width: 640px) {
-  .hero-grid { gap: 18px; }
   .hero-photo { aspect-ratio: 4 / 3; }
   .roles-grid { grid-template-columns: 1fr; }
   .roles-grid .role-card h3 { min-block-size: calc(3lh + 2 * var(--role-padding)); }
