@@ -313,8 +313,8 @@ footer::before,
   padding: 7px 16px;
   border: 1px solid var(--blue);
   border-radius: var(--button-radius);
-  background: var(--paper);
-  color: var(--blue);
+  background: var(--blue);
+  color: var(--paper);
   font-size: 1rem;
   font-weight: 680;
   text-decoration: none;
