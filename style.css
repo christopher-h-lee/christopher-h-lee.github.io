@@ -313,7 +313,7 @@ footer::before,
   padding: 7px 16px;
   border: 1px solid var(--blue);
   border-radius: var(--button-radius);
-  background: var(--cream);
+  background: var(--paper);
   color: var(--blue);
   font-size: 1rem;
   font-weight: 680;
@@ -710,8 +710,8 @@ footer {
   text-decoration: none;
 }
 .contact-links a {
-  border-color: var(--cream);
-  background: var(--cream);
+  border-color: var(--paper);
+  background: var(--paper);
   color: var(--blue);
   font-size: 1.08rem;
   font-weight: 640;
