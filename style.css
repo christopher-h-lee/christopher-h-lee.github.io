@@ -935,10 +935,6 @@ footer {
 }
 .record-year { text-align: right; }
 .record-credit strong a { color: var(--blue); text-decoration-thickness: .07em; }
-.public-record-compact h2 {
-  margin-bottom: 10px;
-  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
-}
 .public-record-contact { margin-top: 5px; }
 @media (max-width: 640px) {
   .record-list li { grid-template-columns: minmax(0, 1fr) max-content; align-items: start; }
