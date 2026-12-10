@@ -7,7 +7,7 @@
 <meta name="description" content="About Christopher H. Lee, MBA, BSN, RN-BC, a board-certified clinical nurse working in healthcare innovation and AI governance.">
 <meta name="theme-color" content="#173fbf">
 <link rel="icon" type="image/svg+xml" href="assets/chl-monogram.svg?v=2">
-<link rel="stylesheet" href="style.css?v=8c01f9b75ac6">
+<link rel="stylesheet" href="style.css?v=a9a8ae43b788">
 <script src="navigation.js?v=50f99000b1b0" defer></script>
 </head>
 <body id="top">
@@ -53,14 +53,19 @@
       <img class="about-portrait" src="assets/christopher-lee-editorial.webp" alt="Christopher H. Lee in navy scrubs, standing outdoors" width="1384" height="1134">
       <div class="bio">
         <h2 id="bedside-heading">A Bedside Perspective</h2>
-        <p class="about-lead">Christopher H. Lee is a board-certified clinical nurse whose work spans healthcare innovation and AI governance.</p>
-        <p>Christopher works in the space between noticing what could work better and testing a change. At the bedside, caring for patients and learning from colleagues help him see what’s worth trying and what nurses need to try it. In more than nine years at UCLA Health, that perspective has shaped his work on clinical workflows, patient access, and staff development, as well as his leadership of nursing councils at the unit, hospital, and health system levels.</p>
-        <p>As a contributor to the Coalition for Health AI, he has advocated for nurses to help shape how AI is used in patient care. He continues to build his own AI fluency and helps colleagues build theirs, drawing on his work in health and financial literacy.</p>
+        <p class="about-lead">Christopher’s path into nursing leadership began with professional governance, leading councils at the unit, hospital, and health system levels.</p>
+        <p>In more than nine years at UCLA Health, bedside nursing has shaped which problems he brings to health system leaders. Through council work, he partnered with colleagues to <a href="https://www.uclahealth.org/news/publication/nurse-led-program-offers-pathway-career-advancement-clinical">create a pathway into clinical careers</a> for staff in nonclinical roles.</p>
+        <p>He brings that perspective to AI governance, advocating for nurses to have a say in how AI is used in patient care. He continues to build his own AI fluency and helps colleagues build theirs, drawing on his work in health and financial literacy.</p>
         <a class="about-profile-link" href="https://www.uclahealth.org/news/article/ucla-health-rn-dedicated-advocating-his-fellow-nurses">Read the UCLA Health Profile <svg class="link-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.75 2.25h5v5m0-5L7 9m5.75-.25v4a1 1 0 0 1-1 1h-8.5a1 1 0 0 1-1-1v-8.5a1 1 0 0 1 1-1h4"/></svg></a>
       </div>
     </div>
   </section>
-  <section class="wrap section about-record" aria-labelledby="experience-heading">
+  <nav class="wrap about-section-nav" aria-label="On this page">
+    <a href="#experience">Professional Experience</a>
+    <a href="#education">Education</a>
+    <a href="#certifications">Certifications</a>
+  </nav>
+  <section class="wrap section about-record" id="experience" tabindex="-1" aria-labelledby="experience-heading">
     <h2 id="experience-heading">Professional Experience</h2>
     <div class="experience-record">
       <h3>Clinical Practice &amp; Transformation</h3>
@@ -137,7 +142,7 @@
       </ul>
     </div>
   </section>
-  <section class="wrap section about-record about-education" aria-labelledby="education-heading">
+  <section class="wrap section about-record about-education" id="education" tabindex="-1" aria-labelledby="education-heading">
     <h2 id="education-heading">Education</h2>
     <dl class="rows">
       <div><dt>MBA, Healthcare Management</dt><dd>University of Wisconsin–Eau Claire <span class="credential-date"><time datetime="2025-05">May 2025</time></span></dd></div>
@@ -145,24 +150,34 @@
       <div><dt>Certificate in Global Population Health</dt><dd>University of Wisconsin–Madison <span class="credential-date"><time datetime="2017-05">May 2017</time></span></dd></div>
     </dl>
   </section>
-  <section class="wrap section about-record about-certifications" aria-labelledby="certifications-heading">
+  <section class="wrap section about-record about-certifications" id="certifications" tabindex="-1" aria-labelledby="certifications-heading">
     <h2 id="certifications-heading">Certifications</h2>
-    <dl class="rows">
-      <div><dt>Medical-Surgical Nursing Board Certification</dt><dd>American Nurses Credentialing Center (ANCC) <span class="credential-date">Valid Through <time datetime="2031-07">Jul 2031</time></span></dd></div>
-      <div><dt>Microsoft Certified: AI Business Professional</dt><dd>Microsoft · AB-730 <span class="credential-date">Earned <time datetime="2026-03">Mar 2026</time></span></dd></div>
-      <div><dt>Oracle Cloud Infrastructure AI Foundations Associate</dt><dd>Oracle <span class="credential-date">Earned <time datetime="2026-03">Mar 2026</time></span></dd></div>
-      <div><dt>Oracle Cloud Infrastructure Foundations Associate</dt><dd>Oracle <span class="credential-date">Earned <time datetime="2026-03">Mar 2026</time></span></dd></div>
-    </dl>
+    <div class="certification-groups">
+      <div>
+        <h3>Clinical</h3>
+        <dl class="rows">
+          <div><dt>Medical-Surgical Nursing Board Certification</dt><dd>American Nurses Credentialing Center (ANCC) <span class="credential-date">Valid Through <time datetime="2031-07">Jul 2031</time></span></dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>AI &amp; Technology</h3>
+        <dl class="rows technology-certifications">
+          <div><dt>Microsoft Certified: AI Business Professional</dt><dd>Microsoft · AB-730 <span class="credential-date">Earned <time datetime="2026-03">Mar 2026</time></span></dd></div>
+          <div><dt>Oracle Cloud Infrastructure AI Foundations Associate</dt><dd>Oracle <span class="credential-date">Earned <time datetime="2026-03">Mar 2026</time></span></dd></div>
+          <div><dt>Oracle Cloud Infrastructure Foundations Associate</dt><dd>Oracle <span class="credential-date">Earned <time datetime="2026-03">Mar 2026</time></span></dd></div>
+        </dl>
+      </div>
+    </div>
   </section>
 </main>
 <footer id="contact">
   <div class="wrap contact-panel">
     <div class="contact-copy">
-      <h2>Expert Commentary</h2>
-      <p>For interviews on healthcare AI, nursing practice, or how new technology fits into patient care, email Christopher.</p>
+      <h2>Advisory &amp; Media Inquiries</h2>
+      <p>Get in touch for clinical advisory, AI and nursing governance consultations, or expert commentary.</p>
     </div>
     <div class="contact-links">
-      <a class="contact-email" href="mailto:christopherh.lee@outlook.com?subject=Expert%20commentary%20inquiry">Request Expert Commentary <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1"/><path d="m2 4 6 4.5L14 4"/></svg></a>
+      <a class="contact-email" href="mailto:christopherh.lee@outlook.com?subject=Advisory%20or%20media%20inquiry">Email Christopher <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1"/><path d="m2 4 6 4.5L14 4"/></svg></a>
       <a class="contact-linkedin" href="https://www.linkedin.com/in/christopherhlee12/" aria-label="Connect on LinkedIn">LinkedIn <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.75 2.25h5v5m0-5L7 9m5.75-.25v4a1 1 0 0 1-1 1h-8.5a1 1 0 0 1-1-1v-8.5a1 1 0 0 1 1-1h4"/></svg></a>
     </div>
   </div>
