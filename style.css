@@ -394,6 +394,9 @@ footer::before,
 @media (max-width: 780px) {
   .work-slides.is-enhanced > .practice { padding-bottom: 68px; }
 }
+@media screen {
+  .work-slides.is-enhanced > .practice-with-quote { padding-bottom: 70px; }
+}
 .work-gallery-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media print {
   .work-gallery-controls:not([hidden]), .work-gallery-arrows:not([hidden]) { display: none; }
@@ -457,6 +460,24 @@ footer::before,
   font: 400 1.125rem/1.5 var(--serif);
 }
 .practice-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 4px; }
+.practice-aside { display: grid; gap: clamp(12px, 1.4vw, 18px); }
+.practice-quote {
+  margin: 0;
+  padding: clamp(16px, 1.65vw, 24px);
+  border-inline-start: 1px solid var(--light-rule);
+  background: #122f91bd;
+  color: var(--cream);
+}
+.practice-quote blockquote { margin: 0; }
+.practice-quote blockquote p {
+  font: italic 400 clamp(1.5rem, 2.2vw, 2rem)/1.24 var(--serif);
+  text-wrap: pretty;
+}
+.practice-quote figcaption {
+  margin-top: 12px;
+  font: 500 .875rem/1.42 var(--sans);
+}
+.practice-quote time { display: block; font-weight: 400; }
 .practice-partners {
   --partner-logo-height: clamp(36px, 3.8vw, 49px);
   display: grid;
@@ -746,6 +767,7 @@ footer {
   .practice { margin: 20px 0 0; padding: 0; }
   .collage::before, .collage::after { display: none; }
   .collage, .affiliations { background: white; color: #111; }
+  .practice-quote { background: transparent; color: #111; border-color: var(--line); }
   body, .mast, .mast-identity, .roles, footer { background: white; color: #111; }
   footer .label, footer .textlink { color: #111; }
   .mast nav, .hero-actions, .about-section-nav, .footer-navigation, .contact-linkedin img { display: none; }
