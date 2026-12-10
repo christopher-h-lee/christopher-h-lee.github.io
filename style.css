@@ -274,10 +274,11 @@ footer::before,
 }
 .intro {
   display: grid;
+  align-items: center;
   position: relative;
   isolation: isolate;
-  padding: clamp(24px, 2.9vw, 42px) clamp(17px, 1.65vw, 24px)
-    clamp(18px, 1.8vw, 26px) 0;
+  padding-block: clamp(22px, 2.35vw, 34px);
+  padding-inline-end: clamp(17px, 1.65vw, 24px);
   background: repeating-linear-gradient(135deg, #234e70 0 8px, #7799b1 8px 9px, #234e70 9px 16px)
     right bottom / 54% 30% no-repeat;
 }
