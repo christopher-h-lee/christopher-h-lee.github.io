@@ -458,17 +458,25 @@ footer::before,
 }
 .practice-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 4px; }
 .practice-partners {
+  --partner-logo-height: clamp(36px, 3.8vw, 49px);
   display: grid;
-  grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr);
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
   align-items: center;
   gap: clamp(10px, 1.25vw, 18px);
-  padding: clamp(11px, 1.45vw, 21px);
+  min-height: clamp(76px, 8vw, 108px);
+  padding: clamp(11px, 1.35vw, 18px);
+  border: 1px solid transparent;
   background: #fff;
 }
-.practice-partners img { display: block; width: 100%; height: auto; }
+.practice-partners img {
+  display: block;
+  width: 100%;
+  height: var(--partner-logo-height);
+  object-fit: contain;
+}
 .practice-partner-single { grid-template-columns: 1fr; justify-items: center; }
-.practice-partner-single img { max-width: 345px; }
-.practice-partner-reverse { background: #14318e; border: 1px solid var(--light-rule); }
+.practice-partner-single img { max-width: 400px; }
+.practice-partner-reverse { background: #14318e; border-color: var(--light-rule); }
 .practice-jc { border-left: 1px solid var(--line); padding-left: clamp(10px, 1.25vw, 18px); }
 @media (max-width: 780px) {
   .practice { grid-template-columns: 1fr; }
