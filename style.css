@@ -672,12 +672,12 @@ footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 12px 24px;
   padding-bottom: clamp(22px, 2.7vw, 36px);
 }
+.has-floating-return .footer-bar { padding-inline-end: 130px; }
 .footer-navigation { display: flex; flex-wrap: wrap; gap: 8px; }
-.footer-navigation a {
+.footer-navigation a, .back-to-top {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -687,10 +687,25 @@ footer {
   border-radius: var(--button-radius);
   font: 600 1rem/1.2 var(--serif);
 }
-.contact-links a, .footer-navigation a { text-decoration: none; }
-:is(.contact-links, .footer-navigation) a:hover { background: #faf7f016; text-decoration: underline; }
+.contact-links a, .footer-navigation a, .back-to-top { text-decoration: none; }
+:is(.contact-links, .footer-navigation) a:hover, footer .back-to-top:hover { background: #faf7f016; text-decoration: underline; }
 .contact-links :is(svg, img) { flex: none; width: 26px; height: 24px; object-fit: contain; }
-.footer-navigation svg { flex: none; }
+.back-to-top { justify-content: center; margin-inline-start: auto; }
+.back-to-top svg { flex: none; }
+.has-floating-return > .back-to-top {
+  position: fixed;
+  inset-inline-end: max(clamp(14px, 2vw, 28px), env(safe-area-inset-right));
+  inset-block-end: max(16px, env(safe-area-inset-bottom));
+  z-index: 3;
+  min-height: 48px;
+  border: 1px solid var(--light-rule);
+  background: var(--accent);
+  color: var(--ivory);
+  box-shadow: 0 3px 12px #00264036;
+}
+.back-to-top[hidden] { display: none; }
+.has-floating-return > .back-to-top:hover { background: var(--ivory); color: var(--accent); }
+.has-floating-return > .back-to-top:focus-visible { outline-color: var(--champagne); }
 @media (max-width: 780px) {
   .contact-panel { grid-template-columns: minmax(0, 1fr); }
   .footer-nameplate { flex-direction: column; align-items: center; }
@@ -699,6 +714,9 @@ footer {
   .stories { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .has-floating-return .footer-bar { padding-inline-end: 56px; }
+  .has-floating-return > .back-to-top { width: 48px; padding: 0; border-radius: 50%; }
+  .has-floating-return > .back-to-top span { display: none; }
   .mast::before { inset-inline-start: 43%; opacity: .57; }
   .mast-inner {
     order: 1;
@@ -779,7 +797,7 @@ footer {
   .practice-quote { background: transparent; box-shadow: none; color: #111; }
   body, .mast, .mast-identity, .roles, footer { background: white; color: #111; }
   footer .label, footer .textlink { color: #111; }
-  .mast nav, .hero-actions, .about-section-nav, .footer-navigation, .contact-linkedin img { display: none; }
+  .mast nav, .hero-actions, .about-section-nav, .footer-navigation, .back-to-top, .contact-linkedin img { display: none; }
 }
 
 /* Editorial story, biography and contact */

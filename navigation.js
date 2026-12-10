@@ -59,3 +59,14 @@ primaryNav.addEventListener("keydown", event => {
   }
   event.preventDefault();
 });
+
+const backToTop = document.querySelector(".back-to-top");
+if (backToTop && "IntersectionObserver" in window) {
+  backToTop.hidden = true;
+  document.body.classList.add("has-floating-return");
+  document.body.append(backToTop);
+  const topObserver = new IntersectionObserver(([entry]) => {
+    backToTop.hidden = entry.isIntersecting || entry.boundingClientRect.bottom > 0;
+  });
+  topObserver.observe(mast);
+}
