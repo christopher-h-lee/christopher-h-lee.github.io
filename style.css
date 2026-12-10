@@ -24,6 +24,9 @@
   --button-radius: 5px;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --record-organization-size: 1rem;
+  --record-date-size: .875rem;
+  --record-description-size: 1.075rem;
 }
 *, *::before, *::after { box-sizing: border-box; }
 body {
@@ -892,14 +895,14 @@ footer {
 .experience-roles > li:first-child { border-top-color: var(--sand-rule); }
 .experience-roles > li:last-child { border-bottom: 1px solid var(--line); }
 .experience-roles h4 { grid-area: role; margin: 0; font: 500 clamp(1.2rem, 2vw, 1.5rem)/1.2 var(--serif); }
-.experience-roles .experience-organization { grid-area: organization; color: var(--blue); font: 650 1rem/1.4 var(--sans); }
+.experience-roles .experience-organization { grid-area: organization; color: var(--blue); font: 650 var(--record-organization-size)/1.4 var(--sans); }
 .experience-start {
   display: block;
   color: var(--ink);
-  font-size: .875rem;
+  font-size: var(--record-date-size);
   font-weight: 450;
 }
-.experience-summary { grid-area: summary; font: 400 1.075rem/1.45 var(--serif); }
+.experience-summary { grid-area: summary; font: 400 var(--record-description-size)/1.45 var(--serif); }
 .experience-summary p + p { margin-top: .5em; }
 .about-education .rows {
   display: grid;
@@ -993,18 +996,18 @@ footer {
   text-wrap: initial;
 }
 .record-list h3 a { color: var(--blue); text-decoration-thickness: .06em; }
-.record-topic { display: block; margin-top: 2px; font: 400 1.05rem/1.35 var(--serif); }
-.record-credit { font: 400 1rem/1.35 var(--sans); }
+.record-topic { display: block; margin-top: 2px; font: 400 var(--record-description-size)/1.35 var(--serif); }
+.record-credit { font: 400 var(--record-organization-size)/1.35 var(--sans); }
 .record-credit strong { font-weight: 680; }
 .record-credit span {
   display: block;
   margin-top: 1px;
-  font: 400 1.1rem/1.28 var(--serif);
+  font: 400 var(--record-description-size)/1.28 var(--serif);
 }
 .record-list li > time, .record-year {
   justify-self: end;
   color: var(--blue);
-  font: 700 .9rem/1.35 var(--sans);
+  font: 700 var(--record-date-size)/1.35 var(--sans);
   white-space: nowrap;
 }
 .record-year { text-align: right; }
