@@ -7,23 +7,39 @@
 <meta name="description" content="About Christopher H. Lee, MBA, BSN, RN-BC, a board-certified clinical nurse working in healthcare innovation and AI governance.">
 <meta name="theme-color" content="#003153">
 <link rel="icon" type="image/svg+xml" href="assets/chl-monogram.svg?v=prussian-ivory">
-<link rel="stylesheet" href="style.css?v=83f812b6eaa9">
-<script src="navigation.js?v=50f99000b1b0" defer></script>
+<link rel="stylesheet" href="style.css?v=0f8f533e09ba">
+<script src="navigation.js?v=76829358eec4" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast">
-  <svg class="node-graphic mast-nodes" viewBox="0 0 350 200" aria-hidden="true" focusable="false">
-    <path class="node-branch" d="M124 149C145 157 178 165 214 163S282 153 328 169M218 109C226 93 228 77 223 62"/>
-    <defs><path id="mast-node-route" pathLength="100" d="M28 159C70 160 98 156 124 149S183 127 218 109 286 72 326 45"/></defs>
-    <use class="node-route" href="#mast-node-route"/>
-    <circle class="node-branch-end" cx="223" cy="62" r="2"/>
-    <circle class="node-branch-end" cx="328" cy="169" r="2"/>
-    <circle class="node-point node-desktop" cx="124" cy="149" r="2.4"/>
-    <circle class="node-point" cx="218" cy="109" r="3.2"/>
-    <circle class="node-point" cx="326" cy="45" r="2.6"/>
-    <circle class="node-halo" cx="326" cy="45" r="6.5"/>
-    <use class="node-pulse" href="#mast-node-route"/>
+<header class="mast" data-background-motion>
+  <svg class="web-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="gold-web">
+        <path class="web-thread" d="M26 157 84 107 149 154 97 205 26 157M84 107 176 79 215 132 149 154 176 79M97 205 192 213 215 132 277 184 192 213M215 132 316 125 277 184 379 170 316 125 416 119 379 170 457 206 519 153 416 119M457 206 576 200 519 153 617 133 576 200 679 170 617 133M679 170 737 113 617 133 691 72 737 113 776 61 691 72M737 113 806 141 679 170 771 211 806 141 853 174 771 211M776 61 842 86 737 113M842 86 913 53 867 116 842 86 806 141 867 116 931 138 853 174 867 116"/>
+        <g class="web-point">
+          <circle cx="26" cy="157" r="1.55"/><circle cx="84" cy="107" r="2.4"/><circle cx="149" cy="154" r="2.8"/>
+          <circle cx="97" cy="205" r="1.5"/><circle cx="176" cy="79" r="1.65"/><circle cx="192" cy="213" r="1.7"/>
+          <circle cx="215" cy="132" r="2.4"/><circle cx="277" cy="184" r="1.8"/><circle cx="316" cy="125" r="1.65"/>
+          <circle cx="379" cy="170" r="2.1"/><circle cx="416" cy="119" r="1.7"/><circle cx="457" cy="206" r="1.8"/>
+          <circle cx="519" cy="153" r="2.1"/><circle cx="576" cy="200" r="1.55"/><circle cx="617" cy="133" r="2.45"/>
+          <circle cx="679" cy="170" r="2.1"/><circle cx="691" cy="72" r="1.5"/><circle cx="737" cy="113" r="3.15"/>
+          <circle cx="776" cy="61" r="2"/><circle cx="771" cy="211" r="1.65"/><circle cx="806" cy="141" r="2.55"/>
+          <circle cx="842" cy="86" r="2.8"/><circle cx="853" cy="174" r="1.9"/><circle cx="867" cy="116" r="2.3"/>
+          <circle cx="913" cy="53" r="1.7"/><circle cx="931" cy="138" r="1.7"/>
+        </g>
+        <circle class="web-ring" cx="737" cy="113" r="7"/>
+      </g>
+      <path id="gold-wave-start" d="M26 157 84 107 149 154 176 79 215 132 277 184"/>
+      <path id="gold-wave-bridge" d="M215 132 316 125 379 170 457 206 519 153 617 133 679 170 737 113"/>
+      <path id="gold-wave-end" d="M691 72 737 113 806 141 842 86 913 53M806 141 867 116 931 138"/>
+    </defs>
+  </svg>
+  <svg class="node-graphic mast-nodes" viewBox="0 0 960 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <use href="#gold-web"/>
+    <use class="web-beat web-beat-start" href="#gold-wave-start"/>
+    <use class="web-beat web-beat-rise" href="#gold-wave-bridge"/>
+    <use class="web-beat web-beat-fall" href="#gold-wave-end"/>
   </svg>
   <nav class="wrap mast-inner" aria-label="Main navigation">
     <button class="mast-menu-toggle" type="button" aria-expanded="false" aria-controls="mast-menu-links" hidden>
@@ -226,7 +242,13 @@
     </div>
   </section>
 </main>
-<footer id="contact">
+<footer id="contact" data-background-motion>
+  <svg class="node-graphic contact-nodes" viewBox="0 0 960 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <use href="#gold-web"/>
+    <use class="web-beat web-beat-start" href="#gold-wave-start"/>
+    <use class="web-beat web-beat-rise" href="#gold-wave-bridge"/>
+    <use class="web-beat web-beat-fall" href="#gold-wave-end"/>
+  </svg>
   <div class="wrap contact-panel">
     <div class="contact-copy">
       <h2>Advisory &amp; Media Inquiries</h2>

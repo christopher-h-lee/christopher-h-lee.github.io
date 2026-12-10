@@ -7,20 +7,9 @@ if (gallery) {
   const slides = [...slideList.children];
   const choices = [...controls.querySelectorAll("[data-project]")];
   const status = gallery.querySelector(".work-gallery-status");
-  const quote = gallery.querySelector(".practice-quote");
-  const quoteSlide = quote?.closest(".practice");
   const linkedProject = () => slides.findIndex(slide => "#" + slide.id === location.hash);
   let active = Math.max(0, linkedProject());
   let swipeStart;
-  let quoteObserver;
-  let quoteInView = false;
-
-  function playQuotePulse() {
-    if (!quoteObserver || !quoteInView || slides[active] !== quoteSlide) return;
-    quote.classList.add("has-arrived");
-    quoteObserver.disconnect();
-    quoteObserver = undefined;
-  }
 
   function show(index, announce = false) {
     active = (index + slides.length) % slides.length;
@@ -31,7 +20,6 @@ if (gallery) {
       choices[position].setAttribute("aria-pressed", String(selected));
     });
     if (announce) status.textContent = slides[active].querySelector("h3").textContent;
-    playQuotePulse();
   }
 
   controls.hidden = false;
@@ -43,14 +31,6 @@ if (gallery) {
   slideList.classList.add("is-enhanced");
   show(active);
   requestAnimationFrame(() => requestAnimationFrame(() => slideList.classList.add("can-fade")));
-
-  if (quote && "IntersectionObserver" in window) {
-    quoteObserver = new IntersectionObserver(([entry]) => {
-      quoteInView = entry.intersectionRatio >= .2;
-      playQuotePulse();
-    }, { threshold: .2 });
-    quoteObserver.observe(quote);
-  }
 
   choices.forEach((button, index) => {
     button.addEventListener("click", () => show(index, true));
