@@ -566,38 +566,68 @@ footer :focus-visible { outline-color: var(--cream); }
 footer {
   position: relative;
   isolation: isolate;
+  --footer-rule: #fff2d560;
   --texture-inset: 0 0 0 69%;
   --texture-origin: 107% 103%;
-  --texture-opacity: .22;
-  background: radial-gradient(ellipse at 100% 0%, #3655b8, #2548ba 35%, var(--blue) 74%), var(--blue);
+  --texture-opacity: .19;
+  background:
+    radial-gradient(ellipse at 100% 82%, #3c5ac42b, transparent 56%),
+    linear-gradient(110deg, #1536a8, var(--blue) 65%, #2346b8),
+    var(--blue);
   font-family: var(--serif);
 }
 .contact-panel {
   display: grid;
-  grid-template-columns: minmax(0, max-content) max-content;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: start;
-  gap: 14px clamp(16px, 2vw, 30px);
-  padding-block: clamp(25px, 3.3vw, 42px) clamp(16px, 2vw, 26px);
-  padding-inline-end: 8px;
+  gap: 20px clamp(32px, 5.6vw, 80px);
+  padding-block: clamp(26px, 3.6vw, 50px) clamp(24px, 3vw, 42px);
 }
 .contact-panel h2 {
+  max-width: 16ch;
   margin-bottom: 9px;
-  font-size: clamp(1.8rem, 3.1vw, 2.6rem);
+  font-size: clamp(2.05rem, 4vw, 3.4rem);
   text-wrap: initial;
 }
-.contact-copy p { max-width: 44rem; font: 400 1.125rem/1.4 var(--serif); text-wrap: pretty; }
+.contact-copy p { max-width: 45ch; font: 400 1.125rem/1.4 var(--serif); text-wrap: pretty; }
 .contact-links {
+  display: grid;
+  border-top: 1px solid var(--footer-rule);
+}
+.contact-links a {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px clamp(14px, 1.7vw, 22px);
+  gap: 11px;
+  min-height: 54px;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--footer-rule);
+  font: 550 clamp(1.1rem, 1.7vw, 1.35rem)/1.25 var(--serif);
 }
-.footer-disclaimer { padding-bottom: 12px; }
-.footer-disclaimer p {
-  max-width: 75ch;
-  margin: 0;
-  text-align: left;
+.footer-identity {
+  padding-block: clamp(22px, 3vw, 42px);
+  border-top: 1px solid var(--footer-rule);
+  text-align: center;
+}
+.footer-nameplate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px clamp(10px, 1.6vw, 20px);
+  max-width: none;
+}
+.footer-name {
+  font: 500 clamp(2rem, 4vw, 3.6rem)/1 var(--serif);
+  letter-spacing: -.045em;
+}
+.footer-credentials { font: 600 clamp(1rem, 1.5vw, 1.3rem)/1.2 var(--serif); }
+.footer-tagline {
+  margin: 6px auto 0;
+  font: italic 400 clamp(1.12rem, 1.75vw, 1.45rem)/1.3 var(--serif);
+  text-wrap: balance;
+}
+.footer-disclaimer {
+  max-width: 67ch;
   font: .85rem/1.5 var(--sans);
 }
 .footer-bar {
@@ -605,17 +635,26 @@ footer {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 2px 18px;
-  border-top: 1px solid #fff2d54d;
-  padding-block: 4px;
-  font-size: .95rem;
-  line-height: 1.25;
+  gap: 12px 24px;
+  padding-bottom: clamp(22px, 2.7vw, 36px);
 }
-.footer-bar a { display: inline-flex; gap: .45em; align-items: center; min-height: 44px; font-weight: 550; }
-.footer-identity { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
-.footer-name { font: 550 clamp(1.125rem, 1.45vw, 1.3rem)/1.15 var(--serif); }
+.footer-navigation { display: flex; flex-wrap: wrap; gap: 8px; }
+.footer-navigation a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--footer-rule);
+  border-radius: var(--button-radius);
+  font: 600 1rem/1.2 var(--serif);
+}
+.contact-links a, .footer-navigation a { text-decoration: none; }
+:is(.contact-links, .footer-navigation) a:hover { background: #fff2d516; text-decoration: underline; }
+.contact-links svg, .footer-navigation svg { flex: none; }
 @media (max-width: 780px) {
-  .contact-panel { grid-template-columns: minmax(0, 1fr); padding-inline-end: 0; }
+  .contact-panel { grid-template-columns: minmax(0, 1fr); }
+  .footer-nameplate { flex-direction: column; align-items: center; }
   .split { grid-template-columns: 1fr; }
   .affiliations dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stories { grid-template-columns: 1fr; }
@@ -700,13 +739,13 @@ footer {
   .collage, .affiliations { background: white; color: #111; }
   body, .mast, .mast-identity, .roles, footer { background: white; color: #111; }
   footer .label, footer .textlink { color: #111; }
-  .mast nav, .hero-actions, .about-section-nav, .footer-bar a { display: none; }
+  .mast nav, .hero-actions, .about-section-nav, .footer-navigation { display: none; }
 }
 
 /* Editorial story, biography and contact */
 .about-education dt, .about-certifications dt { font: 500 1.36rem/1.25 var(--serif); }
 .about-education dd, .about-certifications dd { margin-top: 2px; font: 400 1.05rem/1.42 var(--serif); }
-:is(.contact-email, .contact-linkedin, .about-profile-link) {
+.about-profile-link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -718,16 +757,7 @@ footer {
   font-weight: 680;
   text-decoration: none;
 }
-.contact-links a {
-  border-color: var(--paper);
-  background: var(--paper);
-  color: var(--blue);
-  font-size: 1.08rem;
-  font-weight: 640;
-  line-height: 1.2;
-}
-.contact-links svg { flex: none; }
-:is(.contact-email, .contact-linkedin, .about-profile-link):hover { text-decoration: underline; }
+.about-profile-link:hover { text-decoration: underline; }
 .about-bio h2 { font-size: clamp(2rem, 3.7vw, 3.25rem); }
 .about-bio h2 { margin-bottom: 18px; }
 .about-portrait {
@@ -753,8 +783,8 @@ footer {
 .about-bio .about-lead { font-size: clamp(1.32rem, 1.9vw, 1.7rem); line-height: 1.25; }
 
 @media print {
-  .hero-feature a, .contact-email, .contact-linkedin, .about-profile-link { background: white; color: #111; }
-  .contact-email, .contact-linkedin, .about-profile-link { border-color: var(--line); }
+  .hero-feature a, .about-profile-link { background: white; color: #111; }
+  .contact-links, .contact-links a, .footer-identity, .about-profile-link { border-color: var(--line); }
 }
 
 .roles.section {
@@ -852,7 +882,7 @@ footer {
   .expertise .stories { grid-template-columns: 1fr; row-gap: 18px; }
 }
 @media print {
-  .expertise .stories article, .footer-bar { border-color: var(--line); }
+  .expertise .stories article { border-color: var(--line); }
 }
 .about-opening.section { padding-block: clamp(24px, 3.3vw, 44px); }
 .about-section-nav { padding-bottom: clamp(14px, 2vw, 24px); }
