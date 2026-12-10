@@ -21,6 +21,7 @@ The logos are official assets bundled for the portfolio preview. Each mark is pa
 - [CHAI logo](https://www.chai.org/logo.svg)
 - [Joint Commission wordmark from its press release](https://ml.globenewswire.com/Resource/Download/ddcdcc2f-989e-441b-80d3-f9350b055526)
 - [AONL horizontal white logo](https://www.aonl.org/sites/default/files/aone/AONL_Logo_Hor__WHT_0.png)
+- [AONL full-color wordmark](https://www.aonl.org/sites/default/files/aone/AONL_Logo_Hor__RGB.png)
 - [ALSN logo](https://www.alsn.info/resources/Theme/ALSN.png)
 - [ANA/California logo source page](https://www.anacalifornia.org/about-us)
 
