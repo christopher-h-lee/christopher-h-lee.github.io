@@ -909,6 +909,8 @@ footer {
   line-height: 1.18;
   letter-spacing: -.022em;
   text-align: center;
+  background: #08395b;
+  color: var(--ivory);
 }
 .role-description {
   align-self: start;
@@ -917,10 +919,6 @@ footer {
   font: 400 1.1rem/1.45 var(--serif);
 }
 .role-description p + p { margin-top: .5em; }
-.role-card h3, .roles-perspective {
-  background: linear-gradient(110deg, var(--accent) 22%, #174768), var(--accent);
-  color: var(--ivory);
-}
 .roles-perspective {
   max-width: none;
   margin-top: 12px;
@@ -928,6 +926,8 @@ footer {
   font: 400 1.15rem/1.45 var(--serif);
   text-align: center;
   text-wrap: balance;
+  background: linear-gradient(110deg, var(--accent) 22%, #174768), var(--accent);
+  color: var(--ivory);
 }
 @media (min-width: 641px) {
   .roles-grid > .role-card {
