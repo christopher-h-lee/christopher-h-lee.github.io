@@ -173,9 +173,11 @@ footer::before,
   text-wrap: balance;
 }
 @media (max-width: 640px) {
-  .mast h1 { font-size: clamp(1.64rem, 7.3vw, 2.25rem); }
+  .mast-title { padding-block: 15px 10px; }
+  .mast h1 { font-size: clamp(1.8rem, 8vw, 2.25rem); }
   .mast-nameplate { flex-direction: column; align-items: center; }
-  .credentials { font-size: clamp(1.05rem, 4.75vw, 1.35rem); }
+  .credentials { font-size: clamp(1rem, 4.35vw, 1.2rem); }
+  .mast-tagline { max-width: 38ch; margin-top: 6px; font-size: 1.025rem; }
 }
 .mast-inner {
   position: relative;
@@ -717,7 +719,7 @@ footer {
   .has-floating-return .footer-bar { padding-inline-end: 56px; }
   .has-floating-return > .back-to-top { width: 48px; padding: 0; border-radius: 50%; }
   .has-floating-return > .back-to-top span { display: none; }
-  .mast::before { inset-inline-start: 43%; opacity: .57; }
+  .mast::before { inset-inline-start: 49%; opacity: .4; }
   .mast-inner {
     order: 1;
     border-top: 1px solid #faf7f058;
@@ -775,10 +777,25 @@ footer {
   .work-gallery-choices { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.25fr) minmax(0, .55fr); }
   .switch-tabs button { font-size: .9375rem; overflow-wrap: anywhere; }
   .work-gallery-controls button { padding-inline: 4px; }
-  .hero-grid { grid-template-columns: 1fr; }
-  .intro::after { inset-inline-end: 0; }
-  .intro-copy { padding-inline: 17px; }
-  .hero-actions { gap: 6px 16px; }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+    padding-top: clamp(21px, 5.5vw, 29px);
+  }
+  .intro { padding: 0; background: none; }
+  .intro::after { display: none; }
+  .intro-copy { padding: 0; background: transparent; box-shadow: none; }
+  .hero h2 { font-size: clamp(1.85rem, 8vw, 2.25rem); }
+  .intro p { margin-top: 10px; line-height: 1.42; }
+  .hero-actions { gap: 4px 10px; margin-top: 12px; }
+  .hero-link { min-height: 44px; padding-inline: 13px; }
+  .hero-link[href="#contact"] {
+    padding-inline: 8px;
+    border-color: transparent;
+    background: transparent;
+    color: var(--accent);
+    text-decoration: underline;
+  }
   .collage::before, .collage::after { opacity: .36; }
   .practice::before { inset-inline-start: 41%; opacity: .62; }
 }
@@ -919,9 +936,16 @@ footer {
   }
 }
 @media (max-width: 640px) {
-  .hero-photo { aspect-ratio: 4 / 3; }
+  .hero-photo { aspect-ratio: 16 / 9; max-block-size: 280px; }
+  .hero-photo .about-portrait { object-position: center top; }
   .roles-grid { grid-template-columns: 1fr; }
-  .roles-grid .role-card h3 { min-block-size: calc(3lh + 2 * var(--role-padding)); }
+  .roles-perspective {
+    border-inline-start: 2px solid var(--accent);
+    background: transparent;
+    color: var(--ink);
+    text-align: start;
+    text-wrap: pretty;
+  }
 }
 @media print {
   .role-card, .role-card h3, .roles-perspective { background: white; color: var(--ink); }
@@ -951,6 +975,9 @@ footer {
   line-height: 1.2;
 }
 @media (max-width: 640px) {
+  .about-bio { gap: 16px; }
+  .about-bio > .about-portrait { aspect-ratio: 16 / 9; max-block-size: 280px; object-position: center top; }
+  .about-bio h2 { margin-bottom: 10px; }
   .about-section-links {
     display: grid;
     gap: 6px;
