@@ -464,8 +464,8 @@ footer::before,
 .practice-quote {
   margin: 0;
   padding: clamp(16px, 1.65vw, 24px);
-  border-inline-start: 1px solid var(--light-rule);
   background: #122f91bd;
+  box-shadow: 0 7px 18px #0a1c5c55, 0 2px 4px #0a1c5c33;
   color: var(--cream);
 }
 .practice-quote blockquote { margin: 0; }
@@ -767,7 +767,7 @@ footer {
   .practice { margin: 20px 0 0; padding: 0; }
   .collage::before, .collage::after { display: none; }
   .collage, .affiliations { background: white; color: #111; }
-  .practice-quote { background: transparent; color: #111; border-color: var(--line); }
+  .practice-quote { background: transparent; box-shadow: none; color: #111; }
   body, .mast, .mast-identity, .roles, footer { background: white; color: #111; }
   footer .label, footer .textlink { color: #111; }
   .mast nav, .hero-actions, .about-section-nav, .footer-navigation, .contact-linkedin img { display: none; }
