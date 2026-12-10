@@ -26,3 +26,5 @@ The logos are official assets bundled for the portfolio preview. Each mark is pa
 - [ANA/California logo source page](https://www.anacalifornia.org/about-us)
 
 The affiliation panel uses ultramarine. AONL uses its supplied white artwork. CHAI, ALSN, and ANA/California are displayed in white using the original artwork and a CSS filter. ALSN and ANA/California use this site’s display treatment; a separate official monochrome file was not sourced.
+
+The footer uses the official [white LinkedIn profile mark](https://brand.linkedin.com/in-logo). LinkedIn is a registered trademark of LinkedIn Corporation.
