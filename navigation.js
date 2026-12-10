@@ -59,13 +59,3 @@ primaryNav.addEventListener("keydown", event => {
   }
   event.preventDefault();
 });
-
-// Let decoration brighten briefly when a site section comes into view.
-if ("IntersectionObserver" in window) {
-  const backgroundMotion = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      entry.target.classList.toggle("has-arrived", entry.intersectionRatio >= .16);
-    }
-  }, { threshold: .16 });
-  document.querySelectorAll("[data-background-motion]").forEach(surface => backgroundMotion.observe(surface));
-}
