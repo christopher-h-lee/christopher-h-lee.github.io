@@ -996,7 +996,6 @@ footer {
   text-wrap: initial;
 }
 .record-list h3 a { color: var(--blue); text-decoration-thickness: .06em; }
-.record-topic { display: block; margin-top: 2px; font: 400 var(--record-description-size)/1.35 var(--serif); }
 .record-credit { font: 400 var(--record-organization-size)/1.35 var(--sans); }
 .record-credit strong { font-weight: 680; }
 .record-credit span {
