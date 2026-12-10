@@ -1,0 +1,247 @@
+/* Lily illustration and ambient motion. */
+.lily-stem, .lily-leaf-vein, .petal-vein, .petal-fold, .lily-stamens path {
+  fill: none;
+  stroke: #d9b374;
+  stroke-linecap: round;
+}
+.lily-stem { stroke-width: 2.2; }
+.lily-leaf {
+  fill: #103950;
+  stroke: #d9b374;
+  stroke-width: 1.55;
+  stroke-linejoin: round;
+}
+.lily-leaf-vein { stroke-width: .95; opacity: .58; }
+.bloom-petal {
+  transform-box: view-box;
+  transform-origin: 123px 123px;
+}
+.lily-upper-left { --petal-closed: 17deg; --petal-delay: .06s; }
+.lily-crown { --petal-closed: 6deg; --petal-delay: 0s; }
+.lily-upper-right { --petal-closed: -19deg; --petal-delay: .11s; }
+.lily-side-left { --petal-closed: 32deg; --petal-delay: .17s; }
+.lily-side-right { --petal-closed: -31deg; --petal-delay: .23s; }
+.lily-front { --petal-closed: -14deg; --petal-delay: .32s; }
+.petal-silhouette {
+  stroke: #e4bc72;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.petal-vein { stroke-width: 1.15; opacity: .66; }
+.petal-fold { stroke-width: .9; opacity: .62; }
+.lily-freckles { fill: #e4bc72; opacity: .46; }
+.lily-stamens path { stroke-width: 1.25; }
+.lily-stamens ellipse { fill: #e4bc72; }
+.bloom-spark {
+  fill: #f1cc87;
+  stroke: #f6da98;
+  stroke-width: .65;
+  transform-box: view-box;
+  transform-origin: 123px 113px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-opening .bloom-petal {
+    animation: bloom-open 1.95s var(--petal-delay) cubic-bezier(.2,.62,.28,1) both;
+  }
+  .is-opening .bloom-spark { animation: bloom-light 1.05s .45s ease-out both; }
+  .lily-motion-study.is-drifting .bloom-petal {
+    animation: air-unfurl 4.35s var(--petal-delay) cubic-bezier(.28,.51,.48,1) both;
+  }
+  .lily-visit.is-drifting .bloom-petal {
+    animation: petal-sway 6.8s calc(var(--petal-delay) * 7) ease-in-out infinite alternate both;
+    transition: scale 1.35s ease-in-out;
+  }
+  .lily-visit.lily-in-color .bloom-petal { scale: 1.075 1.035; }
+}
+@keyframes bloom-open {
+  from { transform: rotate(var(--petal-closed)) scale(.63, .82); opacity: .8; }
+  76% { transform: rotate(0) scale(.98, 1.01); opacity: 1; }
+  to { transform: rotate(0) scale(1); opacity: 1; }
+}
+@keyframes bloom-light {
+  from { transform: scale(.74); opacity: .35; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes air-unfurl {
+  from { transform: rotate(calc(var(--petal-closed) * .34)) scale(.86, .91); }
+  54% { transform: rotate(calc(var(--petal-closed) * .07)) scale(.977, .99); }
+  83% { transform: rotate(calc(var(--petal-closed) * .13)) scale(.97, .994); }
+  to { transform: rotate(0) scale(1); }
+}
+@keyframes petal-sway {
+  from { transform: rotate(calc(var(--petal-closed) * .12)) scale(.966, .983); }
+  to { transform: rotate(calc(var(--petal-closed) * -.025)) scale(1.005, 1); }
+}
+.footer-bloom {
+  position: absolute;
+  inset-inline-end: clamp(38px, 6vw, 96px);
+  inset-block-end: 73px;
+  z-index: -1;
+  width: clamp(68px, 8.4vw, 120px);
+  height: auto;
+  opacity: .83;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .footer-bloom {
+    inset-inline-end: 24px;
+    inset-block-end: 74px;
+    width: clamp(42px, 13.5vw, 58px);
+  }
+  .footer-bloom :is(.petal-silhouette, .lily-stem, .lily-leaf) {
+    vector-effect: non-scaling-stroke;
+    stroke-width: .66;
+  }
+}
+@media print { .footer-bloom { display: none; } }
+
+/* Each drift stays in open space inside a Prussian Blue panel. */
+.lily-visit {
+  --lily-drift-duration: 22s;
+  --lily-drift-phase: calc(var(--lily-drift-duration) * -.17);
+  --lily-start-x: 1px;
+  --lily-middle-x: -8px;
+  --lily-high-y: -8px;
+  --lily-low-y: 3px;
+  --lily-high-angle: 8deg;
+  --lily-low-angle: -16deg;
+  display: none;
+  position: absolute;
+  inset-inline-end: 22px;
+  inset-block-end: 84px;
+  z-index: 0;
+  width: clamp(44px, 13.5vw, 58px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.15s ease-in-out;
+}
+.lily-motion-mode .footer-bloom { display: none; }
+.lily-motion-mode [data-lily-scene="footer"] > .lily-visit,
+.lily-desktop .lily-visit { display: block; }
+.lily-desktop .practice[aria-hidden="true"] > .lily-visit { display: none; }
+
+.lily-desktop [data-lily-scene="mast"] > .lily-visit {
+  --mast-sweep: clamp(8px, calc(8px + (100vw - 900px) * .19 + max(0px, (100vw - 1440px) * .20)), 236px);
+  --lily-drift-duration: 36s;
+  --lily-start-x: 11px;
+  --lily-middle-x: calc(var(--mast-sweep) * -1);
+  --lily-high-y: -23px;
+  --lily-low-y: 21px;
+  --lily-high-angle: 13deg;
+  --lily-low-angle: -23deg;
+  inset-block: 39% auto;
+  inset-inline-end: clamp(23px, 4.2vw, 64px);
+  width: clamp(45px, 4.7vw, 72px);
+}
+.lily-desktop [data-lily-scene="work"] {
+  padding-block-start: clamp(56px, 4.55vw, 68px);
+}
+.lily-desktop [data-lily-scene="work"] > .lily-visit {
+  --work-sweep: clamp(72px, 9vw, 132px);
+  --lily-drift-duration: 42s;
+  --lily-start-x: calc(var(--work-sweep) * -1);
+  --lily-middle-x: calc(var(--work-sweep) + 4px);
+  --lily-high-y: -2px;
+  --lily-low-y: 5px;
+  --lily-high-angle: 9deg;
+  --lily-low-angle: -16deg;
+  inset-block: 8px auto;
+  inset-inline: 46% auto;
+  width: clamp(32px, 3.25vw, 42px);
+}
+.lily-desktop [data-lily-scene="footer"] > .lily-visit {
+  --footer-sweep: clamp(25px, calc(25px + (100vw - 900px) * .25), 161px);
+  --lily-drift-duration: 36s;
+  --lily-start-x: 13px;
+  --lily-middle-x: calc(var(--footer-sweep) * -1);
+  --lily-high-y: -30px;
+  --lily-low-y: 12px;
+  --lily-high-angle: 11deg;
+  --lily-low-angle: -24deg;
+  inset-inline-end: clamp(32px, 7.8vw, 110px);
+  inset-block-end: 96px;
+  width: clamp(58px, 6.2vw, 88px);
+}
+.lily-desktop [data-lily-side="start"] > .lily-visit {
+  inset-inline: clamp(23px, 4.2vw, 64px) auto;
+}
+.lily-desktop [data-lily-scene="mast"][data-lily-side="start"] > .lily-visit {
+  --lily-start-x: -11px;
+  --lily-middle-x: var(--mast-sweep);
+}
+.lily-desktop [data-lily-scene="footer"][data-lily-side="start"] > .lily-visit {
+  --lily-start-x: -13px;
+  --lily-middle-x: var(--footer-sweep);
+  inset-block-end: clamp(118px, calc(142px - (100vw - 900px) * .12), 142px);
+}
+.lily-visit-art { display: block; width: 100%; height: auto; }
+.lily-visit.is-visible { opacity: .56; }
+[data-lily-scene="mast"] > .lily-visit.is-visible { opacity: .45; }
+[data-lily-scene="footer"] > .lily-visit.is-visible { opacity: .67; }
+[data-lily-scene] > .lily-visit.lily-in-color { opacity: .98; }
+@media (any-pointer: coarse) {
+  button.lily-visit.is-visible { pointer-events: auto; cursor: pointer; }
+}
+button.lily-visit:focus-visible { outline-color: #e4bc72; border-radius: 4px; }
+@media (max-width: 640px) {
+  .lily-motion-mode .footer-bar { padding-inline-end: 76px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lily-visit.is-drifting {
+    /* Offset the rise and fall so it keeps moving as it turns. */
+    animation:
+      lily-drift var(--lily-drift-duration) ease-in-out var(--lily-drift-phase) infinite,
+      lily-bob var(--lily-drift-duration) ease-in-out calc(var(--lily-drift-phase) - var(--lily-drift-duration) * .22) infinite;
+  }
+  .lily-motion-study.is-drifting .bloom-closeup { animation: lily-study-drift 4.7s both; }
+}
+@keyframes lily-drift {
+  0%, 100% { translate: var(--lily-start-x) 0; }
+  50% { translate: var(--lily-middle-x) 0; }
+}
+@keyframes lily-bob {
+  0%, 100% { transform: translateY(var(--lily-low-y)) rotate(var(--lily-low-angle)); }
+  50% { transform: translateY(var(--lily-high-y)) rotate(var(--lily-high-angle)); }
+}
+@keyframes lily-study-drift {
+  0% {
+    transform: translate(var(--lily-start-x), var(--lily-start-y)) rotate(var(--lily-start-angle));
+    animation-timing-function: cubic-bezier(.23,.52,.57,1);
+  }
+  34% {
+    transform: translate(var(--lily-middle-x), var(--lily-rise)) rotate(var(--lily-bank-angle));
+    animation-timing-function: cubic-bezier(.36,0,.59,1);
+  }
+  67% {
+    transform: translate(calc(var(--lily-middle-x) * .58), calc(var(--lily-rise) * .38)) rotate(var(--lily-sway-angle));
+    animation-timing-function: cubic-bezier(.4,0,.57,1);
+  }
+  100% { transform: translate(var(--lily-end-x), var(--lily-end-y)) rotate(var(--lily-rest-angle)); }
+}
+
+.lily-in-color {
+  --lily-deep: #aa6436;
+  --lily-middle: #efa855;
+  --lily-rim: #f4cf81;
+  --lily-warm: #bd7743;
+  --lily-light: #ffe2a3;
+  --lily-tip: #eaaa61;
+  --lily-leaf: #55785b;
+  --lily-star: #fff1c3;
+}
+.petal-shade-deep { stop-color: var(--lily-deep, #153b53); }
+.petal-shade-middle { stop-color: var(--lily-middle, #2b5266); }
+.petal-shade-rim { stop-color: var(--lily-rim, #163e55); }
+.petal-shade-warm { stop-color: var(--lily-warm, #1a4259); }
+.petal-shade-light { stop-color: var(--lily-light, #355a6b); }
+.petal-shade-tip { stop-color: var(--lily-tip, #1c465d); }
+.lily-leaf { fill: var(--lily-leaf, #103950); }
+.bloom-spark { fill: var(--lily-star, #f1cc87); }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.lily-visit-art, .bloom-closeup) stop { transition: stop-color 1.15s ease-in-out; }
+  :is(.lily-visit-art, .bloom-closeup) :is(.lily-leaf, .bloom-spark) { transition: fill 1.15s ease-in-out; }
+}
+@media print { .lily-motion-mode .lily-visit, .lily-desktop .lily-visit { display: none; } }
