@@ -311,7 +311,7 @@ footer::before,
   gap: 6px 21px;
   margin-top: 14px;
 }
-.hero-link {
+.hero-link, .about-section-links > a {
   display: inline-flex;
   align-items: center;
   gap: .5em;
@@ -325,7 +325,7 @@ footer::before,
   font-weight: 680;
   text-decoration: none;
 }
-.hero-link:hover { text-decoration: underline; }
+.hero-link:hover, .about-section-links > a:hover { text-decoration: underline; }
 .work-slides { display: grid; gap: 12px; }
 .work-slides.is-enhanced { gap: 0; background: var(--blue); touch-action: pan-y pinch-zoom; }
 .work-slides.is-enhanced > article {
@@ -346,7 +346,7 @@ footer::before,
   border: 1px solid var(--line);
   border-radius: var(--button-radius);
 }
-.switch-tabs > :is(button, a) {
+.switch-tabs button {
   min-height: 46px;
   padding: 7px 12px;
   border: 0;
@@ -356,10 +356,10 @@ footer::before,
   text-wrap: balance;
   cursor: pointer;
 }
-.switch-tabs > :is(button, a) + :is(button, a) { border-inline-start: 1px solid var(--line); }
-.switch-tabs > :where(button, a):hover { color: var(--blue); background: #edf0fa; }
+.switch-tabs button + button { border-inline-start: 1px solid var(--line); }
+.switch-tabs :where(button):hover { color: var(--blue); background: #edf0fa; }
 .switch-tabs :is([aria-pressed="true"], [aria-selected="true"]) { background: var(--blue); color: var(--cream); }
-.switch-tabs > :is(button, a):focus-visible { outline-offset: -4px; }
+.switch-tabs button:focus-visible { outline-offset: -4px; }
 .switch-tabs :is([aria-pressed="true"], [aria-selected="true"]):focus-visible { outline-color: var(--cream); }
 .work-gallery-stage { position: relative; }
 .work-gallery-arrows:not([hidden]) {
@@ -702,7 +702,7 @@ footer {
 
 /* Editorial story, biography and contact */
 .about-education dt, .about-certifications dt { font: 500 1.36rem/1.25 var(--serif); }
-.about-education dd, .about-certifications dd { margin-top: 4px; font: 400 1.05rem/1.42 var(--serif); }
+.about-education dd, .about-certifications dd { margin-top: 2px; font: 400 1.05rem/1.42 var(--serif); }
 :is(.contact-email, .contact-linkedin, .about-profile-link) {
   display: inline-flex;
   align-items: center;
@@ -853,18 +853,16 @@ footer {
 }
 .about-opening.section { padding-block: clamp(24px, 3.3vw, 44px); }
 .about-section-nav { padding-bottom: clamp(14px, 2vw, 24px); }
-.about-section-links { width: fit-content; max-width: 100%; }
+.about-section-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .about-section-links > a {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   text-align: center;
-  text-decoration: none;
+  line-height: 1.2;
 }
 @media (max-width: 640px) {
   .about-section-links {
     display: grid;
-    width: 100%;
+    gap: 6px;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, .83fr) minmax(0, 1.07fr);
   }
   .about-section-links > a { padding-inline: 4px; font-size: .875rem; }
@@ -905,13 +903,12 @@ footer {
 .experience-summary p + p { margin-top: .5em; }
 .about-education .rows {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 clamp(18px, 4vw, 54px);
+  column-gap: clamp(20px, 2.7vw, 40px);
 }
 .certification-groups {
+  --credential-gap: clamp(16px, 2.4vw, 34px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.65fr);
-  gap: 12px clamp(22px, 3.5vw, 44px);
+  gap: 12px var(--credential-gap);
 }
 .certification-groups .rows {
   display: grid;
@@ -920,36 +917,24 @@ footer {
 .certification-groups .rows > div { border-top: 0; }
 .technology-certifications {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(14px, 2.4vw, 34px);
-}
-@media (min-width: 641px) {
-  :is(.about-education, .certification-groups) .rows > div,
-  :is(.about-education, .certification-groups) dd {
-    display: grid;
-    grid-template-rows: subgrid;
-  }
-  :is(.about-education, .certification-groups) .rows > div { grid-row: span 3; }
-  :is(.about-education, .certification-groups) dd { grid-row: 2 / span 2; }
+  column-gap: var(--credential-gap);
 }
 @media (min-width: 901px) {
-  .certification-groups { row-gap: 0; }
+  .certification-groups {
+    grid-template-columns: minmax(0, calc((100% - 3 * var(--credential-gap)) / 4)) minmax(0, 1fr);
+    row-gap: 0;
+  }
   .certification-groups > div {
     display: grid;
-    grid-row: 1 / span 4;
+    grid-row: 1 / span 2;
     grid-template-rows: subgrid;
   }
   .certification-groups > div:first-child { grid-column: 1; }
   .certification-groups > div + div { grid-column: 2; }
-  .certification-groups .rows {
-    grid-row: 2 / span 3;
-    grid-template-rows: subgrid;
-  }
+  .certification-groups .rows { grid-row: 2; }
 }
-@media (max-width: 1020px) {
-  .about-education .rows { grid-template-columns: 1fr; }
-}
-@media (max-width: 900px) {
-  .certification-groups { grid-template-columns: 1fr; }
+@media (min-width: 1110px) {
+  .about-education .rows { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); }
 }
 .credential-date {
   display: block;
@@ -966,6 +951,7 @@ footer {
   }
 }
 @media (max-width: 640px) {
+  .about-education dt, .about-certifications dt { font-size: clamp(1.18rem, 5.2vw, 1.36rem); }
   .technology-certifications { grid-template-columns: 1fr; }
   .certification-groups .technology-certifications > div + div { border-top: 1px solid var(--line); }
 }
@@ -994,9 +980,9 @@ footer {
 .record-list { list-style: none; padding: 0; border-block: 1px solid var(--line); border-top-color: var(--blue); }
 .record-list li {
   display: grid;
-  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr) 6.75rem;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) 6.75rem;
   align-items: baseline;
-  gap: 4px clamp(12px, 2.75vw, 40px);
+  gap: 4px clamp(12px, 2.1vw, 30px);
   padding-block: 10px;
 }
 .record-list li + li { border-top: 1px solid var(--line); }
@@ -1008,17 +994,17 @@ footer {
 }
 .record-list h3 a { color: var(--blue); text-decoration-thickness: .06em; }
 .record-topic { display: block; margin-top: 2px; font: 400 1.05rem/1.35 var(--serif); }
-.record-credit { font: 400 .95rem/1.4 var(--sans); }
+.record-credit { font: 400 1rem/1.35 var(--sans); }
 .record-credit strong { font-weight: 680; }
 .record-credit span {
   display: block;
-  margin-top: 2px;
-  font: 400 1.05rem/1.35 var(--serif);
+  margin-top: 1px;
+  font: 400 1.1rem/1.28 var(--serif);
 }
 .record-list li > time, .record-year {
   justify-self: end;
   color: var(--blue);
-  font: 700 .85rem/1.4 var(--sans);
+  font: 700 .9rem/1.35 var(--sans);
   white-space: nowrap;
 }
 .record-year { text-align: right; }
